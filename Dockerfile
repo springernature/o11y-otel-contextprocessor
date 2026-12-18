@@ -1,7 +1,7 @@
 FROM alpine:3.16 as certs
 RUN apk --update add ca-certificates
 
-# Use debian 
+# Use debian
 FROM debian:12-slim
 
 ARG USER_UID=10001
@@ -9,7 +9,8 @@ ARG OTEL_BIN=otelcol-dev/otelcol-dev
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && apt upgrade libbrotli1
 
 USER ${USER_UID}
 
